@@ -1,0 +1,261 @@
+/* Main Dashboard Container */
+.dashboard-container {
+    width: 90%;
+    margin: 0 auto;
+    margin-top: 100px;
+    padding: 50px 20px; 
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+}  
+
+h2 {
+    text-align: center;
+    font-size: 32px; 
+    color: #333;
+}
+
+/* Summary Section */
+.summary {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.summary-item {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    width: 30%;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s; 
+}
+
+.summary-item:hover {
+    transform: translateY(-5px);
+}
+
+.summary-item h3 {
+    font-size: 22px;
+    color: #1ca701;
+    margin-bottom: 10px;
+}
+
+.summary-item p {
+    font-size: 26px; 
+    color: #333;
+}
+
+/* Filter Section */
+.filter-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.filter-section input,
+.filter-section select {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 30%;
+    transition: border 0.3s;
+}
+
+.filter-section input:focus,
+.filter-section select:focus {
+    border-color: #1ca701;
+}
+
+.filter-section button {
+    padding: 10px 20px;
+    background-color: #ffd000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s; 
+}
+
+.filter-section button:hover {
+    background-color: #ddb503; 
+}
+
+/* Booking List */
+.booking-list {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.booking-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.booking-list table th, 
+.booking-list table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.booking-list table th {
+    background-color: #000000c0;
+    color: white;
+}
+
+.booking-list table tr:hover {
+    background-color: #f1f1f1; 
+}
+
+.booking-list table button {
+    padding: 8px 12px;
+    background-color: #ddb503;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px; 
+    transition: background-color 0.3s; 
+}
+
+.booking-list table button:hover {
+    background-color: #d1a600; 
+}
+
+/* Daily Summary Section */
+.daily-container,
+.monthly-container,
+.yearly-container {
+    width: 90%;
+    margin: 0 auto;
+    margin-top: 50px; /* Adjusted margin for separation */
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+}
+
+.daily-list,
+.monthly-list,
+.yearly-list {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.daily-list table,
+.monthly-list table,
+.yearly-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.daily-list table th, 
+.daily-list table td,
+.monthly-list table th, 
+.monthly-list table td,
+.yearly-list table th, 
+.yearly-list table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.daily-list table th,
+.monthly-list table th,
+.yearly-list table th {
+    background-color: #000000c0;
+    color: white;
+}
+
+.daily-list table tr:hover,
+.monthly-list table tr:hover,
+.yearly-list table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Button Styles */
+.daily-list button,
+.monthly-list button,
+.yearly-list button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: #ffd000;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.daily-list button:hover,
+.monthly-list button:hover,
+.yearly-list button:hover {
+    background-color: #ddb503;
+    transform: scale(1.05);
+}
+
+/* Popup Styles */
+.popup {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.popup-content {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    width: 600px; /* Increased width */
+    max-height: 80%;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.close {
+    position: absolute; 
+    right: 20px; 
+    top: 15px; 
+    cursor: pointer;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover {
+    color: #f00;
+}
+
+/* Service Item Styles */
+.service-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #e1e1e1;
+    border-radius: 10px;
+    box-shadow: 15px 15px 40px rgba(0, 0, 0, 0.15);
+    background-color: #fff;
+}
+
+.service-item h2 {
+    font-size: 20px;
+    color: #333;
+}
+
+.service-item p {
+    font-size: 14px;
+    color: #555;
+}

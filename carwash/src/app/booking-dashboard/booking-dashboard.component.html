@@ -1,0 +1,197 @@
+<div class="dashboard-container">
+  <h2>Booking Dashboard</h2>
+
+  <!-- Booking Summary Section -->
+  <div class="summary">
+      <div class="summary-item">
+          <h3>Pending Bookings</h3>
+          <p>{{ pendingBookings }}</p>
+      </div>
+      <div class="summary-item">
+          <h3>In Progress</h3>
+          <p>{{ inProgressBookings }}</p>
+      </div>
+      <div class="summary-item">
+          <h3>Completed</h3>
+          <p>{{ completedBookings }}</p>
+      </div>
+      <div class="summary-item">
+          <h3>Rejected</h3>
+          <p>{{ rejectedBookings }}</p>
+      </div>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <div class="filter-section">
+      <input type="text" placeholder="Search by customer name" [(ngModel)]="searchTerm" (input)="applyFilter()" />
+      <select [(ngModel)]="filterStatus" (change)="applyFilter()">
+          <option value="">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="in-progress">In Progress</option>
+          <option value="complete">Completed</option>
+          <option value="rejected">Rejected</option>
+      </select>
+      <select [(ngModel)]="filterServiceType" (change)="applyFilter()">
+          <option value="">All Service Types</option>
+          <option *ngFor="let type of serviceTypes" [value]="type">{{ type }}</option>
+      </select>
+      <input type="date" [(ngModel)]="filterDate" (change)="applyFilter()" />
+      <input type="time" [(ngModel)]="filterTime" (change)="applyFilter()" />
+      <button (click)="applyFilter()">Filter</button>
+      <button (click)="clearFilters()">Clear</button>
+  </div>
+
+  <!-- Booking List Section -->
+  <div class="booking-list">
+      <h3>Booking List</h3>
+      <table>
+          <thead>
+              <tr>
+                  <th>Booking ID</th>
+                  <th>Customer Name</th>
+                  <th>Phone Number</th>
+                  <th>Service Type</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let booking of filteredBookings">
+                  <td>{{ booking.bookingId }}</td>
+                  <td>{{ booking.firstname }} {{ booking.lastname }}</td>
+                  <td>{{ booking.phonenumber }}</td>
+                  <td>{{ booking.servicetype }}</td>
+                  <td>{{ formatDateTime(booking.datetime) }}</td>
+                  <td>{{ booking.status }}</td>
+                  <td>{{ booking.totalPrice | currency:'THB' }}</td>
+                  <td>
+                      <div *ngIf="booking.status === 'pending'">
+                          <button (click)="updateStatus(booking.bookingId, 'in-progress')" class="btn btn-warning">Accept</button>
+                          <button (click)="rejectBooking(booking.bookingId)" class="btn btn-danger">Reject</button>
+                      </div>
+                      <button *ngIf="booking.status === 'in-progress'" (click)="updateStatus(booking.bookingId, 'complete')" class="btn btn-success">Complete</button>
+                  </td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+</div>
+
+<div class="daily-container">
+  <div class="daily-list">
+      <h3>Daily Summary</h3>
+      <table>
+          <thead>
+              <tr>
+                  <th>Date</th>
+                  <th>Total Bookings</th>
+                  <th>Total Revenue (THB)</th>
+                  <th>Details</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let summary of dailySummary">
+                  <td>{{ summary.date }}</td>
+                  <td>{{ summary.totalBookings }}</td>
+                  <td>{{ summary.totalRevenue | currency:'THB' }}</td>
+                  <td>
+                      <button (click)="toggleDailyDetails(summary)">View Details</button>
+                  </td>                    
+              </tr>
+          </tbody>
+      </table>
+      
+      <!-- Expandable Details for Daily Summary -->
+      <div *ngIf="selectedDailySummary">
+          <h4>Details for {{ selectedDailySummary.date }}</h4>
+          <div *ngFor="let booking of bookingsForDate(selectedDailySummary.date)">
+              <div class="service-item">
+                  <h5>Booking ID: {{ booking.bookingId }}</h5>
+                  <p><strong>Name:</strong> {{ booking.firstname }} {{ booking.lastname }}</p>
+                  <p><strong>Service:</strong> {{ booking.servicetype }}</p>
+                  <p><strong>Total Price:</strong> {{ booking.totalPrice | currency:'THB' }}</p>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="monthly-container">
+  <div class="monthly-list">
+      <h3>Monthly Summary</h3>
+      <table>
+          <thead>
+              <tr>
+                  <th>Month</th>
+                  <th>Total Bookings</th>
+                  <th>Total Revenue (THB)</th>
+                  <th>Details</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let summary of monthlySummary">
+                  <td>{{ summary.month }}</td>
+                  <td>{{ summary.totalBookings }}</td>
+                  <td>{{ summary.totalRevenue | currency:'THB' }}</td>
+                  <td>
+                      <button (click)="toggleMonthlyDetails(summary)">View Details</button>
+                  </td>
+              </tr>
+          </tbody>
+      </table>
+
+      <!-- Expandable Details for Monthly Summary -->
+      <div *ngIf="selectedMonthlySummary">
+          <h4>Details for {{ selectedMonthlySummary.month }}</h4>
+          <div *ngFor="let booking of bookingsForMonth(selectedMonthlySummary.month)">
+              <div class="service-item">
+                  <h5>Booking ID: {{ booking.bookingId }}</h5>
+                  <p><strong>Name:</strong> {{ booking.firstname }} {{ booking.lastname }}</p>
+                  <p><strong>Service:</strong> {{ booking.servicetype }}</p>
+                  <p><strong>Total Price:</strong> {{ booking.totalPrice | currency:'THB' }}</p>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="yearly-container">
+  <div class="yearly-list">
+      <h3>Yearly Summary</h3>
+      <table>
+          <thead>
+              <tr>
+                  <th>Year</th>
+                  <th>Total Bookings</th>
+                  <th>Total Revenue (THB)</th>
+                  <th>Details</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let summary of yearlySummary">
+                  <td>{{ summary.year }}</td>
+                  <td>{{ summary.totalBookings }}</td>
+                  <td>{{ summary.totalRevenue | currency:'THB' }}</td>
+                  <td>
+                      <button (click)="toggleYearlyDetails(summary)">View Details</button>
+                  </td>
+              </tr>
+          </tbody>
+      </table>
+
+      <!-- Expandable Details for Yearly Summary -->
+      <div *ngIf="selectedYearlySummary">
+          <h4>Details for {{ selectedYearlySummary.year }}</h4>
+          <div *ngFor="let booking of bookingsForYear(selectedYearlySummary.year)">
+              <div class="service-item">
+                  <h5>Booking ID: {{ booking.bookingId }}</h5>
+                  <p><strong>Name:</strong> {{ booking.firstname }} {{ booking.lastname }}</p>
+                  <p><strong>Service:</strong> {{ booking.servicetype }}</p>
+                  <p><strong>Total Price:</strong> {{ booking.totalPrice | currency:'THB' }}</p>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
